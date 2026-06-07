@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiviMate App Crashing When Removing EPG Prefixes — Fix 2026 | EPG Crash Guide</title>
+  <meta name="description" content="TiviMate 5.x crashing when you try to remove EPG prefixes? Here's how to fix it in 2026 — update, clear cache, reinstall, and workarounds.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://best-iptv-sub.github.io/tivimate-app-crashing-when-removing-epg-prefixes-fix/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { manrope: ['Manrope', 'sans-serif'] },
+          colors: { red: { 600: '#ef233c', 700: '#c81d33' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Manrope', sans-serif; }
+    body { background-color: #09090b; }
+    .accent { color: #ef233c; }
+    .btn-primary {
+      background: #ef233c;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #c81d33; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.15);
+      color: white;
+      padding: 13px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255,255,255,0.04);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); }
+    .card {
+      background: rgba(24,24,27,0.8);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .card-featured {
+      background: rgba(239,35,60,0.08);
+      border: 1px solid rgba(239,35,60,0.35);
+      border-radius: 16px;
+    }
+    .gradient-text {
+      background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.6) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-label {
+      display: inline-block;
+      background: rgba(239,35,60,0.1);
+      border: 1px solid rgba(239,35,60,0.25);
+      color: #ef233c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .faq-answer { display: none; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.2s; display: inline-block; }
+    .step-num {
+      width: 48px; height: 48px;
+      background: #ef233c;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; color: white; flex-shrink: 0;
+    }
+    @media(max-width:768px){
+      .hero-title { font-size: 2.4rem !important; }
+    }
+    .wa-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waRing 2s ease-out infinite;}
+    @keyframes waRing{0%{transform:scale(1);opacity:0.6}100%{transform:scale(2.1);opacity:0}}
+    .wa-btn{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:white;padding:16px 36px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;transition:background 0.2s,transform 0.15s;box-shadow:0 4px 24px rgba(37,211,102,0.3);}
+    .wa-btn:hover{background:#1ebe4a;transform:translateY(-2px);box-shadow:0 8px 36px rgba(37,211,102,0.5);}
+    .live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #ef233c;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,35,60,0.4); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(239,35,60,0); }
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    }
+  </style>
+</head>
+<body class="text-white antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <div class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-md bg-red-600 flex items-center justify-center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2H6v2h12v-2h-2v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+      </div>
+      <span class="font-bold text-lg tracking-tight">TiviMate <span class="accent">Fix</span></span>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+      <a href="#fixes" class="hover:text-white transition-colors">Fixes</a>
+      <a href="#backup" class="hover:text-white transition-colors">Backup</a>
+      <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      <a href="#help" class="hover:text-white transition-colors">Help</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full blur-[140px]" style="background:rgba(239,35,60,0.06);"></div>
+    <div class="grid-bg absolute inset-0"></div>
+  </div>
+  <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border border-white/10 bg-white/5 backdrop-blur-sm text-xs font-semibold text-red-200 tracking-wide">
+      <span class="live-dot"></span>
+      <span>Updated June 2026 · TiviMate EPG crash fix</span>
+    </div>
+    <h1 class="hero-title gradient-text font-extrabold leading-[1.1] mb-6" style="font-size:4rem;">
+      TiviMate App Crashing When<br>Removing <span class="accent" style="-webkit-text-fill-color:#ef233c;">EPG Prefixes</span> — Fix 2026
+    </h1>
+    <p class="text-zinc-400 text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
+      Is your TiviMate app crashing every time you try to remove EPG prefixes? You're not alone. 
+      This is a known bug in TiviMate 5.3.x builds. Here are the proven fixes and workarounds.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#fixes" class="btn-primary text-base" style="padding:16px 40px;">See All Fixes</a>
+      <a href="#help" class="btn-outline text-base">Get Help on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- THE BUG -->
+<section class="py-20 px-4 max-w-4xl mx-auto">
+  <div class="text-center mb-14">
+    <span class="section-label">The Problem</span>
+    <h2 class="gradient-text text-4xl font-extrabold mt-4">What Is the EPG Prefix Crash?</h2>
+  </div>
+  <div class="card p-8 md:p-10">
+    <p class="text-zinc-300 text-lg leading-relaxed mb-6">
+      If you're running <strong class="text-white">TiviMate 5.3.x</strong> and try to remove EPG prefixes via 
+      <code class="text-red-400 bg-white/5 px-2 py-1 rounded text-sm">Settings → EPG → Remove Prefix</code>, 
+      the app crashes instantly — with no error message.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+      <div class="bg-white/5 rounded-xl p-6 border border-white/5">
+        <h3 class="font-bold text-white mb-2">When It Happens</h3>
+        <ul class="text-zinc-400 text-sm space-y-2">
+          <li class="flex items-start gap-2">• Tapping "Remove Prefix" crashes to home screen</li>
+          <li class="flex items-start gap-2">• App freezes then force-closes</li>
+          <li class="flex items-start gap-2">• Crash happens on Firestick, Android TV, and Google TV</li>
+        </ul>
+      </div>
+      <div class="bg-white/5 rounded-xl p-6 border border-white/5">
+        <h3 class="font-bold text-white mb-2">Why It Happens</h3>
+        <ul class="text-zinc-400 text-sm space-y-2">
+          <li class="flex items-start gap-2">• Regex handling bug in TiviMate 5.3.0 – 5.3.5</li>
+          <li class="flex items-start gap-2">• Text-prefix parsing function fails on certain character patterns</li>
+          <li class="flex items-start gap-2">• Fixed in TiviMate 5.5.1 and later builds</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIXES -->
+<section id="fixes" class="py-20 px-4 max-w-4xl mx-auto">
+  <div class="text-center mb-14">
+    <span class="section-label">Solutions</span>
+    <h2 class="gradient-text text-4xl font-extrabold mt-4">How to Fix TiviMate EPG Prefix Crash</h2>
+    <p class="text-zinc-400 text-lg mt-4 max-w-2xl mx-auto">Try these fixes in order. Start with the simplest.</p>
+  </div>
+  <div class="space-y-6">
+    <div class="card p-6 md:p-8 flex items-start gap-5">
+      <span class="step-num">1</span>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Update TiviMate to Latest Version</h3>
+        <p class="text-zinc-400 leading-relaxed">The crash was fixed in <strong class="text-white">TiviMate 5.5.1+</strong>. Open the Google Play Store, search for TiviMate, and tap <strong class="text-white">Update</strong>. If you sideloaded the APK, download the latest version from the official website or a trusted source.</p>
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 flex items-start gap-5">
+      <span class="step-num">2</span>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Reboot Your Device</h3>
+        <p class="text-zinc-400 leading-relaxed">After updating, fully restart your device (Firestick, Android TV box, etc.). Unplug the power cord, wait 30 seconds, plug it back in. This clears any stuck processes from the old version.</p>
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 flex items-start gap-5">
+      <span class="step-num">3</span>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Clear TiviMate App Cache</h3>
+        <p class="text-zinc-400 leading-relaxed">Go to <strong class="text-white">Settings → Apps → TiviMate → Clear Cache</strong> (not Clear Data). This removes corrupt temporary files without deleting your playlists or settings. Then launch TiviMate and try removing EPG prefixes again.</p>
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 flex items-start gap-5">
+      <span class="step-num">4</span>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Export Backup → Uninstall → Reinstall → Restore</h3>
+        <p class="text-zinc-400 leading-relaxed">If the crash persists, export a full backup first (see backup instructions below), uninstall TiviMate completely, reinstall the latest version, then restore your backup. This gives you a clean install with all your playlists intact.</p>
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 flex items-start gap-5">
+      <span class="step-num">5</span>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Workaround: Rename Channels Manually</h3>
+        <p class="text-zinc-400 leading-relaxed">Instead of using <strong class="text-white">Remove Prefix</strong>, edit channel names manually: long-press a channel → <strong class="text-white">Rename</strong> → delete the prefix text. This bypasses the crash entirely. Do this for the channels that bother you most.</p>
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 flex items-start gap-5">
+      <span class="step-num">6</span>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Alternative Workaround: Remove Prefixes via M3U Editor</h3>
+        <p class="text-zinc-400 leading-relaxed">Edit your playlist online before importing into TiviMate. Use <strong class="text-white">M3U4U</strong> or <strong class="text-white">m3u.guide</strong> to remove prefixes from channel names. Then re-import the cleaned M3U into TiviMate — no app crash, no prefix issues.</p>
+      </div>
+    </div>
+    <div class="card p-6 md:p-8 flex items-start gap-5">
+      <span class="step-num">7</span>
+      <div>
+        <h3 class="text-xl font-bold text-white mb-2">Reset EPG Data</h3>
+        <p class="text-zinc-400 leading-relaxed">Go to <strong class="text-white">Settings → EPG → Clear EPG Data</strong>. This forces TiviMate to re-download the EPG from scratch. Sometimes corrupt EPG data triggers the prefix removal crash.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACKUP -->
+<section id="backup" class="py-20 px-4 max-w-4xl mx-auto border-t border-white/5">
+  <div class="text-center mb-14">
+    <span class="section-label">Backup Guide</span>
+    <h2 class="gradient-text text-4xl font-extrabold mt-4">How to Export & Restore TiviMate Backup</h2>
+    <p class="text-zinc-400 text-lg mt-4 max-w-2xl mx-auto">Before uninstalling, always export a backup so you don't lose your playlists and settings.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="card-featured p-6 md:p-8">
+      <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ef233c"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+        Export Backup
+      </h3>
+      <ol class="text-zinc-300 text-sm space-y-3 list-decimal list-inside">
+        <li>Open TiviMate</li>
+        <li>Go to <strong class="text-white">Settings → General → Export Data</strong></li>
+        <li>Choose a location (internal storage or USB)</li>
+        <li>Tap <strong class="text-white">Export</strong> — a <code class="text-red-400">.tivimate</code> file is created</li>
+        <li>Copy the file to a safe location</li>
+      </ol>
+    </div>
+    <div class="card-featured p-6 md:p-8">
+      <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ef233c"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6-.67l2.59 2.58L17 12.5l-5-5-5 5 1.41 1.41L11 11.33V21h2V11.33z"/></svg>
+        Restore Backup
+      </ol>
+      <ol class="text-zinc-300 text-sm space-y-3 list-decimal list-inside">
+        <li>Install the latest TiviMate</li>
+        <li>Skip the initial setup wizard</li>
+        <li>Go to <strong class="text-white">Settings → General → Import Data</strong></li>
+        <li>Navigate to your <code class="text-red-400">.tivimate</code> backup file</li>
+        <li>Tap <strong class="text-white">Import</strong> — all playlists and settings are restored</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 px-4 max-w-4xl mx-auto border-t border-white/5">
+  <div class="text-center mb-14">
+    <span class="section-label">FAQ</span>
+    <h2 class="gradient-text text-4xl font-extrabold mt-4">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-2" id="faq-container">
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Will updating TiviMate delete my playlists?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        No. Updating TiviMate through the Play Store or via APK keeps all your playlists, EPG data, and settings intact.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">What TiviMate versions are affected by this crash?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        TiviMate 5.3.0 through 5.3.5 are confirmed to have the EPG prefix removal crash. The fix was shipped in version 5.5.1 and later.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Does clearing cache delete my channel list?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        No. Clearing the cache only removes temporary files. Your playlists, EPG data, and custom settings are stored separately and are not affected.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">What if I can't update TiviMate (old device)?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        If your device doesn't support the latest TiviMate, use the manual rename workaround (Fix #5) or the M3U editor workaround (Fix #6). Both work without updating the app.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Is there an alternative IPTV player without this bug?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        Yes — you can use IPTV Smarters Pro, OTT Navigator, or Televizo as alternatives. But updating TiviMate should fix the issue, so we recommend sticking with TiviMate if possible.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HELP / CTA -->
+<section id="help" class="py-24 px-4 border-t border-white/5">
+  <div class="max-w-2xl mx-auto text-center">
+    <span class="section-label">Need Help?</span>
+    <h2 class="gradient-text text-4xl md:text-5xl font-extrabold mt-4 mb-6">Still Having Issues?</h2>
+    <p class="text-zinc-400 text-lg mb-10 max-w-xl mx-auto">Get in touch with us on WhatsApp. We'll help you troubleshoot the EPG prefix crash step by step.</p>
+    <div class="card p-10 md:p-14 flex flex-col items-center gap-7">
+      <div class="relative flex items-center justify-center" style="width:96px;height:96px;">
+        <span class="wa-ring"></span>
+        <span class="wa-ring" style="animation-delay:0.8s;"></span>
+        <div style="width:76px;height:76px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 8px 32px rgba(37,211,102,0.4);">
+          <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.826.737 5.48 2.027 7.782L0 32l8.418-2.006A15.938 15.938 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0z" fill="white"/><path d="M23.676 19.926c-.34-.17-2.015-1.002-2.328-1.116-.313-.113-.54-.17-.768.17-.228.34-.883 1.116-1.082 1.346-.2.228-.398.255-.738.085-.34-.17-1.435-.532-2.734-1.697-1.01-.907-1.692-2.027-1.89-2.367-.198-.34-.02-.523.15-.692.153-.152.34-.397.51-.595.17-.198.227-.34.34-.567.114-.227.057-.425-.028-.595-.085-.17-.768-1.866-1.053-2.555-.277-.672-.56-.58-.768-.59-.2-.01-.425-.01-.652-.01s-.595.085-.908.425c-.312.34-1.194 1.165-1.194 2.84 0 1.675 1.223 3.293 1.393 3.52.17.228 2.407 3.68 5.833 5.159.815.353 1.451.563 1.947.72.818.26 1.563.223 2.151.135.656-.097 2.015-.824 2.3-1.619.284-.795.284-1.477.198-1.618-.085-.142-.313-.227-.652-.397z" fill="#25D366"/></svg>
+        </div>
+      </div>
+      <div>
+        <p class="text-white font-bold text-xl mb-2">Chat with us on WhatsApp</p>
+        <p class="text-zinc-400 text-sm">We'll walk you through every fix — fast and free</p>
+      </div>
+      <a href="https://wa.me/21623179016?text=Hi!%20My%20TiviMate%20is%20crashing%20when%20removing%20EPG%20prefixes%20-%20help%20me%20fix%20it%20%F0%9F%99%8F" class="wa-btn" target="_blank" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.826.737 5.48 2.027 7.782L0 32l8.418-2.006A15.938 15.938 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0z" fill="white"/><path d="M23.676 19.926c-.34-.17-2.015-1.002-2.328-1.116-.313-.113-.54-.17-.768.17-.228.34-.883 1.116-1.082 1.346-.2.228-.398.255-.738.085-.34-.17-1.435-.532-2.734-1.697-1.01-.907-1.692-2.027-1.89-2.367-.198-.34-.02-.523.15-.692.153-.152.34-.397.51-.595.17-.198.227-.34.34-.567.114-.227.057-.425-.028-.595-.085-.17-.768-1.866-1.053-2.555-.277-.672-.56-.58-.768-.59-.2-.01-.425-.01-.652-.01s-.595.085-.908.425c-.312.34-1.194 1.165-1.194 2.84 0 1.675 1.223 3.293 1.393 3.52.17.228 2.407 3.68 5.833 5.159.815.353 1.451.563 1.947.72.818.26 1.563.223 2.151.135.656-.097 2.015-.824 2.3-1.619.284-.795.284-1.477.198-1.618-.085-.142-.313-.227-.652-.397z" fill="#25D366"/></svg>
+        Ask for Help on WhatsApp
+      </a>
+      <p class="text-zinc-500 text-sm">+216 23 179 016 &nbsp;·&nbsp; Available 24/7</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-4 border-t border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-md bg-red-600 flex items-center justify-center">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2H6v2h12v-2h-2v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+        </div>
+        <span class="font-bold">TiviMate <span class="accent">Fix</span></span>
+        <span class="text-zinc-600 text-sm ml-2">- TiviMate EPG Prefix Crash Fix</span>
+      </div>
+      <div class="flex gap-6 text-zinc-500 text-sm">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+        <a href="#help" class="hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+    <p class="text-zinc-700 text-xs text-center mt-8">© 2026 - TiviMate EPG Prefix Crash Fix. This site is for informational and support purposes. TiviMate is a trademark of Ar Mobile Web. All trademarks belong to their respective owners.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
